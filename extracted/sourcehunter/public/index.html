@@ -63,7 +63,7 @@ input,select{font:inherit;color:inherit}
 .row{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:12px;cursor:pointer;border:1px solid transparent;transition:background .2s}
 .row:hover{background:rgba(255,255,255,.06)}.row.sel{background:rgba(77,124,255,.18);border-color:rgba(130,165,255,.4);box-shadow:inset 0 1px 0 rgba(255,255,255,.1)}
 .ch{font-size:10px;font-weight:700;padding:2px 6px;border-radius:7px;background:rgba(255,255,255,.08);min-width:34px;text-align:center}
-.k-html{color:#ffb089}.k-css{color:#8fb5ff}.k-js{color:#ffe08a}.k-font{color:#d6a8ff}.k-asset{color:var(--ok)}.k-media{color:#ff9ac8}
+.k-html{color:#ffb089}.k-css{color:#8fb5ff}.k-js{color:#ffe08a}.k-font{color:#d6a8ff}.k-asset{color:var(--ok)}.k-media{color:#ff9ac8}.k-text{color:#c9d2ff}
 .nm{flex:1;min-width:0}.nm b{display:block;font-weight:500;font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .nm small{display:block;font-size:11px;color:var(--mu);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 small.ok{color:var(--ok)}small.bad{color:var(--er)}
@@ -100,25 +100,29 @@ select{background:rgba(255,255,255,.08);border:1px solid var(--bd);border-radius
  body{padding:8px;gap:8px}.ver{display:none}.top{gap:8px;padding:8px 10px}.logo b{font-size:12px}#setb{flex:none}
  #ws{grid-template-columns:1fr!important}.rz{display:none}.has .pn{display:none}
  #ws[data-pane=pe] #pe,#ws[data-pane=pc] #pc,#ws[data-pane=pp] #pp{display:flex}
- .has~#mn{display:flex}.vt{display:none}
+ .has~#mn{display:flex}
  .cap{flex-wrap:wrap;border-radius:22px;padding:8px 10px}.cap input{flex:1 0 100%;order:-1}.cap .b{flex:1}
  .g1,.g2,.g3{-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
  .b{padding:9px 14px}.b.s{padding:6px 10px}
 }
+.mt{display:flex;gap:4px;padding:4px}.mt button{flex:1;padding:8px;border-radius:11px;border:0;background:none}.mt button.on{background:rgba(77,124,255,.38)}
+body[data-tab=pv] .bar,body[data-tab=pv] #mn,body[data-tab=pv] #ws #pe,body[data-tab=pv] #ws #pc,body[data-tab=pv] #ws .rz,body[data-tab=ex] #ws #pp{display:none}
+body[data-tab=pv] #ws.has #pp{display:flex;grid-column:1/-1}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-</style></head><body>
+</style></head><body data-tab="ex">
 <header class="g2 top"><div class="logo"><svg width="26" height="26" viewBox="0 0 32 32" fill="none"><defs><linearGradient id="lg" x1="0" y1="0" x2="32" y2="32"><stop stop-color="#4d7cff"/><stop offset="1" stop-color="#8b6cff"/></linearGradient></defs><circle cx="16" cy="16" r="10" stroke="url(#lg)" stroke-width="2.5"/><circle cx="16" cy="16" r="3" fill="url(#lg)"/><path d="M16 2v7M16 23v7M2 16h7M23 16h7" stroke="url(#lg)" stroke-width="2.5" stroke-linecap="round"/></svg><b>SOURCE<span>HUNTER</span></b></div><div class="sp"></div>
 <span id="st" class="pill" data-s="idle"><i></i><em style="font-style:normal">Siap</em></span><span class="ver">v1.0</span><button id="setb" class="b s">Pengaturan</button></header>
-<section class="g1 bar"><div class="cap g2"><input id="url" type="text" inputmode="url" value="https://" placeholder="https://example.com" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button id="clr" class="b s" title="Hapus URL">✕</button><button id="stop" class="b" disabled>Stop</button><button id="ext" class="b p">Extract Website</button></div><div id="prog"><i></i></div></section>
-<main id="ws" data-pane="pe" data-v="p">
-<div id="empty" class="g1"><svg width="84" height="84" viewBox="0 0 64 64" fill="none" stroke="url(#lg)" stroke-width="2.5" stroke-linecap="round"><circle cx="32" cy="32" r="24"/><ellipse cx="32" cy="32" rx="10" ry="24"/><path d="M8 32h48M12 20h40M12 44h40"/></svg><h2>Ekstrak website publik</h2><p id="emsg">Masukkan URL di atas, tekan Extract, lalu edit dan jalankan hasil rekonstruksinya.</p><div class="steps"><span class="g2">1 · Masukkan URL</span><span class="g2">2 · Extract</span><span class="g2">3 · Edit &amp; Preview</span><span class="g2">4 · Salin / ZIP</span></div></div>
-<section id="pe" class="g1 pn"><div class="hd"><b>Source Explorer</b><button class="b s" id="cpall">Copy semua</button><button class="b s" id="zipall">Unduh ZIP</button></div><div class="tabs" id="tabs"></div><div id="tb"></div><div id="list"></div></section>
+<nav class="g2 mt"><button data-tab="ex" class="on">Ekstraksi</button><button data-tab="pv">Preview</button></nav>
+<section class="g1 bar"><div class="cap g2"><input id="url" type="text" inputmode="url" value="https://" placeholder="https://example.com" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button id="clr" class="b s" title="Hapus URL">✕</button><button id="stop" class="b" disabled>Stop</button><button id="ext" class="b p">Extract Website</button><button id="zipb" class="b">Buka ZIP</button><input id="zipin" type="file" accept=".zip,application/zip,application/x-zip-compressed" hidden></div><div id="prog"><i></i></div></section>
+<main id="ws" data-pane="pe" data-v="c">
+<div id="empty" class="g1"><svg width="84" height="84" viewBox="0 0 64 64" fill="none" stroke="url(#lg)" stroke-width="2.5" stroke-linecap="round"><circle cx="32" cy="32" r="24"/><ellipse cx="32" cy="32" rx="10" ry="24"/><path d="M8 32h48M12 20h40M12 44h40"/></svg><h2>Ekstrak website atau ZIP</h2><p id="emsg">Masukkan URL di atas, tekan Extract, atau tekan Buka ZIP, lalu edit dan jalankan hasilnya.</p><div class="steps"><span class="g2">1 · Masukkan URL</span><span class="g2">2 · Extract</span><span class="g2">3 · Edit &amp; Preview</span><span class="g2">4 · Salin / ZIP</span></div></div>
+<section id="pe" class="g1 pn"><div class="hd"><b>Source Explorer</b><button class="b s" id="cpall">Copy semua</button><button class="b s" id="zipall">Unduh ZIP</button><button class="b s p one">Unduh 1 HTML</button></div><div class="tabs" id="tabs"></div><div id="tb"></div><div id="list"></div></section>
 <div class="rz" data-k="1"></div>
-<section id="pc" class="g1 pn"><div class="hd"><div class="vt"><button data-pane="pc">Kode</button><button data-pane="pp">Preview</button></div><b id="fn">—</b><input id="find" placeholder="Cari…" autocomplete="off"><span id="fc" style="font-size:11px;color:var(--mu)"></span><button class="b s" id="fnx">Next</button><button class="b s" id="cpf">Copy</button><button class="b s" id="dlf">Unduh</button><button class="b s p" id="runc">Run Preview</button></div>
+<section id="pc" class="g1 pn"><div class="hd"><b id="fn">—</b><input id="find" placeholder="Cari…" autocomplete="off"><span id="fc" style="font-size:11px;color:var(--mu)"></span><button class="b s" id="fnx">Next</button><button class="b s" id="cpf">Copy</button><button class="b s" id="dlf">Unduh</button><button class="b s p" id="runc">Run Preview</button></div>
 <div id="ed"><div id="gut"></div><div class="cw"><pre id="hl"></pre><textarea id="ta" spellcheck="false" autocapitalize="off" autocomplete="off" wrap="off" autocorrect="off"></textarea></div></div><div id="bin" hidden></div></section>
-<section id="pp" class="g1 pn"><div class="hd"><div class="vt"><button data-pane="pc">Kode</button><button data-pane="pp">Preview</button></div><b>Preview</b><button class="b s p" id="run">Run</button><button class="b s" id="ref">Refresh</button><button class="b s on" data-d="100%">Desktop</button><button class="b s" data-d="768px">Tablet</button><button class="b s" data-d="390px">Mobile</button><select id="zm"><option value="1">100%</option><option value=".75">75%</option><option value=".5">50%</option><option value="1.25">125%</option></select><button class="b s" id="fs">Fullscreen</button></div><div id="pnote"></div><div class="stage"><div id="frame"><iframe id="if" sandbox="allow-scripts allow-forms allow-modals" title="Preview"></iframe></div></div></section>
+<section id="pp" class="g1 pn"><div class="hd"><b>Preview</b><button class="b s p" id="run">Run</button><button class="b s" id="ref">Refresh</button><button class="b s on" data-d="100%">Desktop</button><button class="b s" data-d="768px">Tablet</button><button class="b s" data-d="390px">Mobile</button><select id="zm"><option value="1">100%</option><option value=".75">75%</option><option value=".5">50%</option><option value="1.25">125%</option></select><button class="b s" id="fs">Fullscreen</button><button class="b s p one">Unduh 1 HTML</button></div><div id="pnote"></div><div class="stage"><div id="frame"><iframe id="if" sandbox="allow-scripts allow-forms allow-modals" title="Preview"></iframe></div></div></section>
 </main>
-<nav id="mn" class="g2"><button data-pane="pe" class="on">Explorer</button><button data-pane="pc">Kode</button><button data-pane="pp">Preview</button></nav>
+<nav id="mn" class="g2"><button data-pane="pe" class="on">Explorer</button><button data-pane="pc">Kode</button></nav>
 <div id="md" class="ov" hidden><div class="g3 md"><b>Pengaturan</b><label>Request paralel (1–10)<input id="s1" type="number" min="1" max="10"></label><label>Timeout per file (detik)<input id="s2" type="number" min="5" max="60"></label><label>Ambil JavaScript<input id="s3" type="checkbox"></label><label>Ambil aset &amp; font<input id="s4" type="checkbox"></label><div style="display:flex;gap:8px;justify-content:flex-end"><button class="b" id="s0">Batal</button><button class="b p" id="sv">Simpan</button></div></div></div>
 <div id="toast" class="g3"></div>
 <script>
@@ -126,10 +130,10 @@ select{background:rgba(255,255,255,.08);border:1px solid var(--bd);border-radius
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const e=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])),x=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const fmt=n=>n==null?'':n<1024?n+' B':n<1048576?(n/1024).toFixed(1)+' KB':(n/1048576).toFixed(2)+' MB';
-let files=[],logs=[],cur=null,tab='html',run=null,used=new Set(),cache=new Map(),jobs=[],tot=0,dn=0,act=0,q=[],host='site',objU=null,lang='html';
+let files=[],logs=[],cur=null,tab='html',run=null,used=new Set(),cache=new Map(),jobs=[],tot=0,dn=0,act=0,q=[],host='site',objU=null,lang='html',main='index.html',dirty=false,miss=new Set();
 const S={conc:6,timeout:20,js:true,assets:true};
 try{Object.assign(S,JSON.parse(localStorage.getItem('sh_s')||'{}'))}catch{}
-const DIR={css:'css/',js:'js/',font:'assets/fonts/',asset:'assets/',media:'assets/'},BD={html:'HTML',css:'CSS',js:'JS',font:'FONT',asset:'IMG',media:'MEDIA'};
+const DIR={css:'css/',js:'js/',font:'assets/fonts/',asset:'assets/',media:'assets/'},BD={html:'HTML',css:'CSS',js:'JS',font:'FONT',asset:'IMG',media:'MEDIA',text:'TXT'};
 const MIMES={png:'image/png',jpg:'image/jpeg',jpeg:'image/jpeg',gif:'image/gif',webp:'image/webp',avif:'image/avif',svg:'image/svg+xml',ico:'image/x-icon',bmp:'image/bmp',woff:'font/woff',woff2:'font/woff2',ttf:'font/ttf',otf:'font/otf',mp4:'video/mp4',webm:'video/webm',mp3:'audio/mpeg',ogg:'audio/ogg',wav:'audio/wav',m4a:'audio/mp4',css:'text/css',js:'text/javascript'};
 const ext=u=>{try{return(new URL(u,'http://x').pathname.match(/\.([a-z0-9]+)$/i)||[])[1]?.toLowerCase()||''}catch{return''}};
 const mimeOf=f=>f.mime&&!/octet-stream|^$/.test(f.mime)?f.mime:(MIMES[ext(f.path)]||'application/octet-stream');
@@ -182,13 +186,13 @@ async function cssText(t,base,from,d){
   return rA(t,URLRX,async(m,q,u)=>{u=u.trim();if(/^(data:|#|about:|blob:)/i.test(u))return m;let a;try{a=new URL(u,base).href}catch{return m}const i=a.indexOf('#'),h=i<0?'':a.slice(i),c=i<0?a:a.slice(0,i);if(!S.assets)return`url("${a}")`;const f=await grab(c,'asset',d+1);return f.status==='ok'?`url("${rel(from,f.path)}${h}")`:`url("${a}")`});
 }
 const flush=async()=>{while(jobs.length)await jobs.shift()};
-function busy(b){$('#ext').disabled=b;$('#stop').disabled=!b;if(!b)prog()}
+function busy(b){$('#ext').disabled=b;$('#zipb').disabled=b;$('#stop').disabled=!b;if(!b)prog()}
 async function extract(){
   let raw=U.value.trim();let u;
   if(raw&&!/^[a-z][a-z0-9+.-]*:\/\//i.test(raw))raw=P+raw.replace(/^\/+/,'');
   U.value=raw;
   try{u=new URL(raw);if(!/^https?:$/.test(u.protocol))throw 0}catch{return toast('URL tidak valid — awali dengan http:// atau https://','er')}
-  run=new AbortController();files=[];logs=[];used=new Set();cache=new Map();jobs=[];tot=dn=act=0;q=[];cur=null;host=u.hostname.replace(/[^\w.-]/g,'_');
+  main='index.html';run=new AbortController();files=[];logs=[];used=new Set();cache=new Map();jobs=[];tot=dn=act=0;q=[];cur=null;host=u.hostname.replace(/[^\w.-]/g,'_');
   $('#ws').classList.remove('has');busy(true);prog();
   try{
     stage('Menghubungkan ke website…');stage('Mengambil HTML…');
@@ -224,7 +228,7 @@ async function extract(){
       log('ok','HTML direkonstruksi: referensi CSS/JS/aset menunjuk ke file lokal');
     }
     stage('Menyiapkan preview…');
-    $('#ws').classList.add('has');render();open('index.html',true);runPreview();setPane(matchMedia('(max-width:900px)').matches?'pe':'pp');
+    $('#ws').classList.add('has');render();open('index.html',true);runPreview();setPane('pe');
     const bad=files.filter(f=>f.status!=='ok').length;
     stage(run.signal.aborted?'Dihentikan (hasil parsial)':`Ekstraksi selesai: ${files.length-bad} berhasil${bad?`, ${bad} gagal`:''}`,bad||run.signal.aborted?'warn':'ok');
   }catch(er){
@@ -313,7 +317,7 @@ function open(p,quiet){
 }
 const ta=$('#ta');
 ta.onscroll=()=>{$('#hl').scrollTop=ta.scrollTop;$('#hl').scrollLeft=ta.scrollLeft;$('#gut').scrollTop=ta.scrollTop};
-ta.oninput=()=>{const f=getF(cur);if(!f||f.virtual)return;f.text=ta.value;f.edited=true;f.size=new Blob([f.text]).size;paint()};
+ta.oninput=()=>{const f=getF(cur);if(!f||f.virtual)return;f.text=ta.value;f.edited=true;dirty=true;f.size=new Blob([f.text]).size;paint()};
 ta.onkeydown=ev=>{if(ev.key==='Tab'&&!ta.readOnly){ev.preventDefault();document.execCommand('insertText',false,'  ')}};
 $('#cpf').onclick=()=>cur&&copyF(cur);$('#dlf').onclick=()=>cur&&dlF(cur);
 const fnd=()=>{const v=$('#find').value.toLowerCase();if(!v)return $('#fc').textContent='';const t=ta.value.toLowerCase();let n=0,i=-1;while((i=t.indexOf(v,i+1))>=0)n++;$('#fc').textContent=n+' hasil';return n};
@@ -321,24 +325,30 @@ const next=()=>{const v=$('#find').value.toLowerCase();if(!v||!fnd())return;cons
 $('#find').oninput=fnd;$('#find').onkeydown=ev=>{if(ev.key==='Enter')next()};$('#fnx').onclick=next;
 /* ---------- Preview ---------- */
 const b64=b=>{let s='';for(let i=0;i<b.length;i+=32768)s+=String.fromCharCode.apply(null,b.subarray(i,i+32768));return btoa(s)};
-function build(){
-  const by=new Map(files.filter(f=>f.status==='ok').map(f=>[f.path,f])),idx=by.get('index.html');
-  if(!idx)throw new Error('index.html belum ada');
-  const res=(from,u)=>{if(!u||/^(data:|#|https?:|\/\/|javascript:|blob:|mailto:)/i.test(u.trim()))return null;try{return by.get(decodeURIComponent(new URL(u.trim(),'http://x/'+from).pathname.slice(1)))}catch{return null}};
-  const dat=f=>`data:${mimeOf(f)};base64,${b64(f.bytes)}`,MAXI=8*1048576;
-  const cssP=(t,from,d=0)=>t.replace(/@import\s+(['"])([^'"]+)\1/g,(m,q,u)=>{const a=res(from,u);return a&&a.text!=null&&d<5?cssP(a.text,a.path,d+1):m}).replace(URLRX,(m,q,u)=>{const a=res(from,u.split('#')[0]);return a&&a.bytes&&a.size<=MAXI?`url("${dat(a)}")`:m});
+function build(dl){
+  miss=new Set();
+  const by=new Map(files.filter(f=>f.status==='ok').map(f=>[f.path,f])),idx=by.get(main);
+  if(!idx)throw new Error('File HTML tidak ditemukan');
+  const root=main.slice(0,main.lastIndexOf('/')+1);
+  const res=(from,u)=>{u=(u||'').trim();if(!u||/^(data:|#|[a-z][a-z0-9+.-]*:|\/\/)/i.test(u))return null;try{const p=decodeURIComponent((u[0]==='/'?new URL(u.slice(1),'http://x/'+root):new URL(u,'http://x/'+from)).pathname.slice(1)),f=by.get(p);if(!f)miss.add(u);return f}catch{return null}};
+  const dat=f=>`data:${mimeOf(f)};base64,${b64(f.text!=null?new TextEncoder().encode(f.text):f.bytes)}`,MAXI=dl?Infinity:8*1048576;
+  const urls=(t,from)=>t.replace(URLRX,(m,q,u)=>{const i=u.indexOf('#'),a=res(from,i<0?u:u.slice(0,i));return a&&a.bytes&&a.size<=MAXI?`url("${dat(a)}${i<0?'':u.slice(i)}")`:m});
+  const cssP=(t,from,d=0)=>urls(t.replace(/@import\s+(?:url\(\s*)?(['"]?)([^'")\s;]+)\1\s*\)?([^;]*);?/g,(m,q,u,md)=>{const a=res(from,u);if(!a||a.text==null||d>=5)return m;const c=cssP(a.text,a.path,d+1);return md.trim()?`@media ${md.trim()}{${c}}`:c}),from);
   const doc=new DOMParser().parseFromString(idx.text,'text/html');
-  doc.querySelectorAll('style').forEach(s=>s.textContent=cssP(s.textContent,'index.html'));
-  doc.querySelectorAll('link[rel~=stylesheet][href]').forEach(l=>{const f=res('index.html',l.getAttribute('href'));if(f&&f.text!=null){const s=doc.createElement('style');s.textContent=cssP(f.text,f.path);if(l.media)s.media=l.media;l.replaceWith(s)}});
-  doc.querySelectorAll('script[src]').forEach(sc=>{const f=res('index.html',sc.getAttribute('src'));if(f&&f.text!=null){sc.removeAttribute('src');sc.textContent=f.text.replace(/<\/script/gi,'<\\/script');if(sc.hasAttribute('defer')&&sc.type!=='module'){sc.removeAttribute('defer');doc.body.appendChild(sc)}}});
-  for(const[sel,at]of[['[src]','src'],['video[poster]','poster'],['link[rel~=icon][href]','href'],['link[rel=apple-touch-icon][href]','href']])doc.querySelectorAll(sel).forEach(el=>{if(/^(SCRIPT|IFRAME)$/.test(el.tagName))return;const f=res('index.html',el.getAttribute(at));if(f&&f.bytes&&f.size<=MAXI)el.setAttribute(at,dat(f))});
-  doc.querySelectorAll('[srcset]').forEach(el=>el.setAttribute('srcset',el.getAttribute('srcset').split(',').map(s=>{const[u,...d]=s.trim().split(/\s+/);const f=res('index.html',u);return(f&&f.bytes&&f.size<=MAXI?dat(f):u)+(d.length?' '+d.join(' '):'')}).join(', ')));
+  doc.querySelectorAll('style').forEach(s=>s.textContent=cssP(s.textContent,main));
+  doc.querySelectorAll('[style]').forEach(el=>el.setAttribute('style',urls(el.getAttribute('style'),main)));
+  doc.querySelectorAll('link[rel~=stylesheet][href]').forEach(l=>{const f=res(main,l.getAttribute('href'));if(f&&f.text!=null){const s=doc.createElement('style');s.textContent=cssP(f.text,f.path);if(l.media)s.media=l.media;l.replaceWith(s)}});
+  doc.querySelectorAll('script[src]').forEach(sc=>{const f=res(main,sc.getAttribute('src'));if(f&&f.text!=null){sc.removeAttribute('src');sc.textContent=f.text.replace(/<\/script/gi,'<\\/script');if(sc.hasAttribute('defer')&&sc.type!=='module'){sc.removeAttribute('defer');doc.body.appendChild(sc)}}});
+  for(const[sel,at]of[['[src]','src'],['video[poster]','poster'],['link[rel~=icon][href]','href'],['link[rel=apple-touch-icon][href]','href']])doc.querySelectorAll(sel).forEach(el=>{if(/^(SCRIPT|IFRAME)$/.test(el.tagName))return;const f=res(main,el.getAttribute(at));if(f&&f.bytes&&f.size<=MAXI)el.setAttribute(at,dat(f))});
+  doc.querySelectorAll('[srcset]').forEach(el=>el.setAttribute('srcset',el.getAttribute('srcset').split(',').map(s=>{const[u,...d]=s.trim().split(/\s+/);const f=res(main,u);return(f&&f.bytes&&f.size<=MAXI?dat(f):u)+(d.length?' '+d.join(' '):'')}).join(', ')));
+  if(!dl){
   const g=doc.createElement('script');g.textContent="document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a[href]');if(a&&!(a.getAttribute('href')||'').startsWith('#')){e.preventDefault()}},true);";
   (doc.head||doc.documentElement).insertBefore(g,(doc.head||doc.documentElement).firstChild);
+  }else if(!doc.querySelector('meta[charset]')){const c=doc.createElement('meta');c.setAttribute('charset','utf-8');doc.head.prepend(c)}
   return'<!DOCTYPE html>'+doc.documentElement.outerHTML;
 }
 function runPreview(){
-  try{$('#if').srcdoc=build();const bad=files.filter(f=>f.status!=='ok').length;
+  try{$('#if').srcdoc=build();dirty=false;const bad=files.filter(f=>f.status!=='ok').length;
     $('#pnote').textContent=(bad?`${bad} resource gagal diambil. `:'')+'Berjalan dalam sandbox · API/backend/login situs asli tidak ikut · link keluar diblokir.';
   }catch(er){toast('Preview gagal: '+er.message,'er');log('err','Preview gagal: '+er.message)}
 }
@@ -347,9 +357,67 @@ $('#run').onclick=goPrev;$('#runc').onclick=goPrev;$('#ref').onclick=runPreview;
 $$('[data-d]').forEach(b=>b.onclick=()=>{$$('[data-d]').forEach(x=>x.classList.toggle('on',x===b));$('#frame').style.width=b.dataset.d});
 $('#zm').onchange=ev=>$('#frame').style.zoom=ev.target.value;
 $('#fs').onclick=()=>{const p=$('#pp').classList.toggle('fs');$('#fs').textContent=p?'Keluar':'Fullscreen'};
+/* ---------- ZIP dari HP ---------- */
+const LIMIT=100*1048576;
+async function readZip(buf){
+  const v=new DataView(buf),u8=new Uint8Array(buf),td=new TextDecoder();
+  let p=buf.byteLength-22;const min=Math.max(0,p-65535);
+  while(p>=min&&v.getUint32(p,true)!==0x06054b50)p--;
+  if(p<min)throw new Error('File bukan ZIP yang valid');
+  const n=v.getUint16(p+10,true);let o=v.getUint32(p+16,true),total=0;const out=[];
+  if(n===0xFFFF||o===0xFFFFFFFF)throw new Error('ZIP64 belum didukung');
+  for(let i=0;i<n;i++){
+    if(v.getUint32(o,true)!==0x02014b50)throw new Error('ZIP rusak');
+    const flag=v.getUint16(o+8,true),m=v.getUint16(o+10,true),cs=v.getUint32(o+20,true),us=v.getUint32(o+24,true),nl=v.getUint16(o+28,true),lo=v.getUint32(o+42,true);
+    const name=td.decode(u8.subarray(o+46,o+46+nl)).replace(/\\/g,'/');
+    o+=46+nl+v.getUint16(o+30,true)+v.getUint16(o+32,true);
+    if(name.endsWith('/')||/(^|\/)(__MACOSX|\.DS_Store|node_modules|\.git)(\/|$)/.test(name))continue;
+    if(flag&1)throw new Error('ZIP berpassword belum didukung');
+    if((total+=us)>LIMIT)throw new Error('Isi ZIP lebih dari 100 MB');
+    const st=lo+30+v.getUint16(lo+26,true)+v.getUint16(lo+28,true);let data=u8.slice(st,st+cs);
+    if(m===8){if(!window.DecompressionStream)throw new Error('Browser terlalu lama, perbarui browser HP');data=new Uint8Array(await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw'))).arrayBuffer())}
+    else if(m!==0)throw new Error('Metode kompresi ZIP tidak didukung: '+name);
+    out.push({name,data});
+  }
+  return out;
+}
+const kindOf=x=>/^html?$/.test(x)?'html':x==='css'?'css':/^[mc]?js$/.test(x)?'js':/^(woff2?|ttf|otf|eot)$/.test(x)?'font':/^(mp4|webm|mp3|ogg|wav|m4a|mov)$/.test(x)?'media':/^(json|txt|md|xml|ts|csv)$/.test(x)?'text':'asset';
+async function openZip(file){
+  busy(true);stage('Mengekstrak ZIP…');
+  try{
+    let list=await readZip(await file.arrayBuffer());
+    if(!list.length)throw new Error('ZIP kosong');
+    const top=list[0].name.split('/')[0]+'/';
+    if(list.every(f=>f.name.startsWith(top)))list.forEach(f=>f.name=f.name.slice(top.length));
+    files=[];logs=[];cur=null;dirty=false;host=file.name.replace(/\.zip$/i,'').replace(/[^\w.-]/g,'_')||'zip';
+    for(const{name,data}of list){
+      const x=(name.match(/\.([a-z0-9]+)$/i)||[])[1]?.toLowerCase()||'',k=kindOf(x);
+      const f={path:name,kind:k,status:'ok',bytes:data,size:data.length,mime:k==='html'?'text/html':MIMES[x]||''};
+      if(['html','css','js','text'].includes(k))f.text=dec(data);
+      files.push(f);
+    }
+    const depth=f=>f.path.split('/').length,idx=f=>/(^|\/)index\.html?$/i.test(f.path)?0:1;
+    const h=files.filter(f=>f.kind==='html').sort((a,b)=>idx(a)-idx(b)||depth(a)-depth(b))[0];
+    main=h?h.path:'';
+    log('ok',`ZIP diekstrak: ${files.length} file${h?', halaman utama: '+main:''}`);
+    $('#ws').classList.add('has');tab='files';render();setPane('pe');
+    if(h){open(main,true);runPreview()}else{$('#if').srcdoc='';$('#pnote').textContent='ZIP ini tidak berisi file HTML.';ta.value='';paint();$('#fn').textContent='—'}
+    stage(h?`ZIP selesai: ${files.length} file`:'Diekstrak, tapi tidak ada file HTML',h?'ok':'warn');
+  }catch(er){log('err',er.message);stage(er.message,'err');toast(er.message,'er')}
+  finally{busy(false)}
+}
+$('#zipb').onclick=()=>$('#zipin').click();
+$('#zipin').onchange=ev=>{const f=ev.target.files[0];ev.target.value='';if(f)openZip(f)};
+$$('.one').forEach(b=>b.onclick=()=>{
+  try{save(new Blob([build(true)],{type:'text/html'}),host+'.html');
+    if(miss.size){log('warn','Tidak ditemukan: '+[...miss].join(', '));toast(miss.size+' referensi tidak ditemukan, cek tab Logs','er')}
+  }catch(er){toast('Gagal: '+er.message,'er')}
+});
 /* ---------- UI ---------- */
-const setPane=p=>{const w=$('#ws');w.dataset.pane=p;if(p!=='pe')w.dataset.v=p==='pc'?'c':'p';$$('#mn button,.vt button').forEach(b=>b.classList.toggle('on',b.dataset.pane===p))};
-$$('#mn button,.vt button').forEach(b=>b.onclick=()=>setPane(b.dataset.pane));
+const setTab=t=>{document.body.dataset.tab=t;$$('.mt button').forEach(b=>b.classList.toggle('on',b.dataset.tab===t));if(t==='pv'&&dirty)runPreview()};
+const setPane=p=>{if(p==='pp')return setTab('pv');setTab('ex');$('#ws').dataset.pane=p;$$('#mn button').forEach(b=>b.classList.toggle('on',b.dataset.pane===p))};
+$$('#mn button').forEach(b=>b.onclick=()=>setPane(b.dataset.pane));
+$$('.mt button').forEach(b=>b.onclick=()=>setTab(b.dataset.tab));
 $$('.rz').forEach(h=>h.onpointerdown=ev=>{h.setPointerCapture(ev.pointerId);const ws=$('#ws'),r=ws.getBoundingClientRect();h.onpointermove=m=>ws.style.setProperty('--c1',Math.min(520,Math.max(220,m.clientX-r.left))+'px');h.onpointerup=()=>{h.onpointermove=null}});
 $('#ext').onclick=extract;$('#stop').onclick=()=>run&&run.abort();
 const U=$('#url'),P='https://';
